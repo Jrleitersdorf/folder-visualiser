@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Canvas and navigation backgrounds */
+  --canvas-background: hsl(0, 0%, 98%);
+  --nav-background: hsl(0, 0%, 100%);
+  --panel-background: hsl(0, 0%, 100%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+  
+  /* Canvas and navigation backgrounds for dark mode */
+  --canvas-background: hsl(240, 10%, 6%);
+  --nav-background: hsl(240, 10%, 3.9%);
+  --panel-background: hsl(240, 10%, 3.9%);
+}
+
+.midnight {
+  --background: hsl(215, 28%, 8%);
+  --foreground: hsl(210, 20%, 92%);
+  --muted: hsl(215, 20%, 15%);
+  --muted-foreground: hsl(215, 15%, 65%);
+  --popover: hsl(215, 25%, 10%);
+  --popover-foreground: hsl(210, 20%, 92%);
+  --card: hsl(215, 25%, 10%);
+  --card-foreground: hsl(210, 20%, 92%);
+  --border: hsl(215, 20%, 18%);
+  --input: hsl(215, 20%, 18%);
+  --primary: hsl(210, 100%, 65%);
+  --primary-foreground: hsl(215, 28%, 8%);
+  --secondary: hsl(215, 20%, 15%);
+  --secondary-foreground: hsl(210, 20%, 92%);
+  --accent: hsl(215, 20%, 15%);
+  --accent-foreground: hsl(210, 20%, 92%);
+  --destructive: hsl(0, 75%, 55%);
+  --destructive-foreground: hsl(210, 20%, 92%);
+  --ring: hsl(210, 100%, 65%);
+  --radius: 0.5rem;
+  
+  /* Canvas and navigation backgrounds for midnight */
+  --canvas-background: hsl(215, 28%, 5%);
+  --nav-background: hsl(215, 28%, 8%);
+  --panel-background: hsl(215, 25%, 10%);
+}
+
+.dark-blue {
+  --background: hsl(220, 40%, 6%);
+  --foreground: hsl(220, 15%, 90%);
+  --muted: hsl(220, 25%, 12%);
+  --muted-foreground: hsl(220, 20%, 65%);
+  --popover: hsl(220, 35%, 8%);
+  --popover-foreground: hsl(220, 15%, 90%);
+  --card: hsl(220, 35%, 8%);
+  --card-foreground: hsl(220, 15%, 90%);
+  --border: hsl(220, 25%, 15%);
+  --input: hsl(220, 25%, 15%);
+  --primary: hsl(220, 90%, 65%);
+  --primary-foreground: hsl(220, 40%, 6%);
+  --secondary: hsl(220, 25%, 12%);
+  --secondary-foreground: hsl(220, 15%, 90%);
+  --accent: hsl(220, 25%, 12%);
+  --accent-foreground: hsl(220, 15%, 90%);
+  --destructive: hsl(0, 70%, 55%);
+  --destructive-foreground: hsl(220, 15%, 90%);
+  --ring: hsl(220, 90%, 65%);
+  --radius: 0.5rem;
+  
+  /* Canvas and navigation backgrounds for dark-blue */
+  --canvas-background: hsl(220, 40%, 4%);
+  --nav-background: hsl(220, 40%, 6%);
+  --panel-background: hsl(220, 35%, 8%);
+}
+
+.high-contrast {
+  --background: hsl(0, 0%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(0, 0%, 12%);
+  --muted-foreground: hsl(0, 0%, 75%);
+  --popover: hsl(0, 0%, 6%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 6%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 20%);
+  --primary: hsl(60, 100%, 70%);
+  --primary-foreground: hsl(0, 0%, 4%);
+  --secondary: hsl(0, 0%, 12%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(0, 0%, 12%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 100%, 65%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(60, 100%, 70%);
+  --radius: 0.5rem;
+  
+  /* Canvas and navigation backgrounds for high-contrast */
+  --canvas-background: hsl(0, 0%, 2%);
+  --nav-background: hsl(0, 0%, 4%);
+  --panel-background: hsl(0, 0%, 6%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Canvas and panel specific dark mode variables */
+:root {
+  --canvas-bg: hsl(210, 20%, 98%);
+  --panel-bg: hsl(0, 0%, 100%);
+  --panel-border: hsl(214.3, 31.8%, 91.4%);
+  --folder-text: hsl(224, 71.4%, 4.1%);
+  --hover-bg: hsl(210, 40%, 96%);
+  --shadow: hsla(0, 0%, 0%, 0.1);
+  --control-panel-bg: rgba(255, 255, 255, 0.95);
+  --test-panel-bg: hsl(0, 0%, 100%);
+  --role-panel-bg: hsl(0, 0%, 100%);
+}
+
+.dark {
+  --canvas-bg: hsl(224, 71.4%, 4.1%);
+  --panel-bg: hsl(222.2, 84%, 4.9%);
+  --panel-border: hsl(217.2, 32.6%, 17.5%);
+  --folder-text: hsl(210, 40%, 98%);
+  --hover-bg: hsl(217.2, 32.6%, 17.5%);
+  --shadow: hsla(0, 0%, 0%, 0.4);
+  --control-panel-bg: rgba(15, 23, 42, 0.95);
+  --test-panel-bg: hsl(222.2, 84%, 4.9%);
+  --role-panel-bg: hsl(222.2, 84%, 4.9%);
+}
+
+/* Custom styles for tree visualization with dark mode support */
+.tree-node {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tree-node:hover circle {
+  stroke-width: 3px;
+}
+
+.tree-link {
+  transition: stroke 0.3s ease;
+}
+
+.tree-text {
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Prevent text overlap in tree visualization */
+.node text {
+  dominant-baseline: text-before-edge;
+  text-anchor: middle;
+}
+
+/* Drag and drop styles */
+.node {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  cursor: grab;
+}
+
+.node:hover:not(.dragging) {
+  cursor: grab;
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.node.dragging {
+  cursor: grabbing !important;
+  opacity: 0.7;
+  z-index: 1000;
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.node.drop-target-valid {
+  stroke: #10b981 !important;
+  stroke-width: 4px !important;
+  filter: drop-shadow(0 0 16px rgba(16, 185, 129, 0.8));
+  animation: pulse-green 0.8s ease-in-out infinite;
+  transform: scale(1.1);
+}
+
+.node.drop-target-invalid {
+  stroke: #ef4444 !important;
+  stroke-width: 4px !important;
+  filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.8));
+  animation: shake 0.5s ease-in-out;
+  transform: scale(0.95);
+}
+
+@keyframes pulse-green {
+  0%, 100% { 
+    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.6));
+    stroke-width: 4px;
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px rgba(16, 185, 129, 1));
+    stroke-width: 6px;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) scale(0.95); }
+  25% { transform: translateX(-2px) scale(0.95); }
+  75% { transform: translateX(2px) scale(0.95); }
+}
+
+/* Visual feedback for folder containers */
+.folder-drop-zone {
+  background: rgba(16, 185, 129, 0.1);
+  border: 2px dashed #10b981;
+  border-radius: 8px;
+}
+
+.folder-drop-zone-invalid {
+  background: rgba(239, 68, 68, 0.1);
+  border: 2px dashed #ef4444;
+  border-radius: 8px;
+}
+
+/* Upload zone styles */
+.upload-zone-dragover {
+  border-color: hsl(207, 90%, 54%);
+  background-color: hsl(207, 90%, 97%);
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Zoom control styles */
+.zoom-controls {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Search highlight styles */
+.search-highlight {
+  stroke: hsl(38, 92%, 50%);
+  stroke-width: 3px;
+}
+
+.search-highlight-text {
+  fill: hsl(38, 92%, 50%);
+  font-weight: 700;
+}
