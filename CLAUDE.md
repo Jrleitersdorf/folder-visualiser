@@ -1,90 +1,82 @@
 # Folder Visualiser
 
-Upload a ZIP, render its folder hierarchy as an interactive radial or vertical tree, and assign role-based access rules (read/write, read-only, no access) per folder. Originally scaffolded in Replit — now a standalone Claude Code project.
+Single-page web app: drop in a ZIP, see its folder hierarchy as an interactive radial or vertical tree, and assign role-based access permissions per folder. All state lives in the browser — no backend, no database.
 
 ## Stack
 
-- **Client:** React 18 + TypeScript, Vite, Tailwind, shadcn/ui (Radix), Wouter, TanStack Query
-- **Server:** Express + TypeScript (tsx in dev, esbuild bundle in prod)
-- **DB:** PostgreSQL via Drizzle ORM + `@neondatabase/serverless` driver
-- **ZIP parsing:** `fflate` (streamed in a Web Worker), `jszip` fallback
-- **Visualisation:** custom HTML/SVG (no D3 runtime despite `d3` being installed)
+- **Build:** Vite 5 + TypeScript 5
+- **UI:** React 18, Tailwind, shadcn/ui (Radix primitives)
+- **State:** Zustand with `localStorage` persistence
+- **Visualisation:** D3 (`d3-hierarchy`, `d3-zoom`, `d3-shape`) rendered as React-controlled SVG
+- **ZIP parsing:** `jszip` on the main thread (fast enough for typical folder hierarchies)
+- **Icons:** lucide-react
 
 ## Scripts
 
 ```bash
 npm install
-npm run dev      # tsx server/index.ts — Express + Vite middleware on :5000
-npm run build    # vite build -> dist/public, esbuild server -> dist/
-npm run start    # production server
+npm run dev      # vite dev server on :5173
+npm run build    # vite build -> dist/
+npm run preview  # preview the production build
 npm run check    # tsc --noEmit
-npm run db:push  # drizzle-kit push (apply schema)
 ```
 
-`DATABASE_URL` is required (any Postgres — Neon works out of the box). `PORT` and `HOST` override the defaults (5000 / 127.0.0.1).
+There is **no server**, **no database**, and **no environment variables**. Roles, theme, layout type, and color scheme persist in `localStorage` under the key `folder-visualiser`.
 
 ## Layout
 
 ```
 client/src/
-  pages/home.tsx              # main orchestrator — mounts canvas, toolbars, dialogs
-  components/
-    diagram-canvas.tsx        # pan/zoom canvas, drag-drop, renders dots + connections
-    dot-folder-renderer.tsx   # active folder renderer (HTML dots + labels)
-    connection-renderer.tsx   # parent→child lines
-    color-scheme-selector.tsx # theme palettes (depth-based colors)
-    settings-panel.tsx        # theme + layout toggles
-    file-upload.tsx           # ZIP upload UI
-    loading-screen.tsx        # progress overlay during extraction
-    comprehensive-role-manager.tsx  # role CRUD + permission editor
-    role-creation-dialog.tsx  # dialog wrapper
-    role-panel.tsx            # sidebar listing
-    integrated-role-toolbar.tsx     # top-bar role controls
-    role-aware-folder-renderer.tsx  # alt renderer with permission tinting
-    simple-folder-renderer.tsx      # legacy renderer (still referenced by some paths)
-    performance-dashboard.tsx
-    ui/                       # shadcn primitives
-  lib/
-    zip-processor-optimized.ts      # active ZIP → folder-tree pipeline
-    zip-to-folders.ts               # turns parsed tree into DB-shaped folder/connection rows
-    tree-utils.ts                   # tree helpers
-    performance-monitor.ts
-    queryClient.ts, utils.ts
-  workers/
-    zip-processor.worker.ts         # off-main-thread ZIP parsing
-  contexts/theme-context.tsx
+  App.tsx                        # mounts <Home/>; applies theme class to <html>
+  main.tsx                       # React root
+  index.css                      # Tailwind + CSS vars (light / dark)
 
-server/
-  index.ts           # Express boot, Vite middleware in dev, static in prod
-  routes.ts          # REST API for folders, connections, roles, permissions
-  storage.ts         # DatabaseStorage — Drizzle wrapper
-  db.ts              # Neon pool
-  vite.ts            # dev/prod HTML serving
-  error-handler.ts
+  pages/home.tsx                 # main orchestrator (~150 lines)
+
+  components/
+    tree-view.tsx                # D3 SVG renderer with d3-zoom pan/zoom
+    settings-panel.tsx           # Sheet: layout, theme, color scheme, actions
+    role-manager-dialog.tsx      # CRUD + JSON export for roles
+    role-toolbar.tsx             # bottom toolbar shown while editing role permissions
+    loading-overlay.tsx          # full-screen progress overlay
+    ui/                          # shadcn primitives (vendored)
+
+  lib/
+    palette.ts                   # ColorScheme presets + permission color mapping
+    zip-to-tree.ts               # File -> FolderNode[] using jszip
+    utils.ts                     # cn() helper
+
+  hooks/
+    use-toast.ts                 # shadcn toast
+    use-mobile.tsx               # shadcn hook
+
+  store/app-store.ts             # zustand store + localStorage persist
 
 shared/
-  schema.ts          # Drizzle tables + Zod inserts: users, folders, connections, roles, rolePermissions
-  layout-algorithms.ts  # applyRadialLayout, applyVerticalLayout, processLayoutUpdate
+  types.ts                       # FolderNode, Role, Permission, LayoutType
+  layout.ts                      # computeLayout(folders, rootId, type) -> nodes/edges
 ```
 
-## Key invariants
+## Architecture invariants
 
-- **Single source of truth for layout:** `shared/layout-algorithms.ts`. Used by both the ZIP-upload path (via `DiagramCanvas` drag-drop handler) and the "Auto Layout" button. If you change how trees are positioned, change it here — nowhere else.
-- **Hardcoded project ID:** everything is scoped to `projectId = "default-project"` in [home.tsx](client/src/pages/home.tsx). Schema supports multi-project; UI doesn't.
-- **Roles persist in Postgres** (`roles` + `rolePermissions` tables). This is overkill for a single-user app; migrating to localStorage/IndexedDB is on the table.
-
-## Known bugs / rough edges (year-old code, carried over from Replit)
-
-- **Radial layout still collides** at high node counts — subtree arcs don't fully prevent label overlap despite multiple rewrites. See the collision-resolution pass in `applyRadialLayout`.
-- **Three folder renderers** (`DotFolderRenderer`, `RoleAwareFolderRenderer`, `SimpleFolderRenderer`) with ~80% overlap. Only `DotFolderRenderer` is wired into `DiagramCanvas` today; the others exist but are not active.
-- **Six role-UI components** with overlapping responsibilities (`RolePanel`, `ComprehensiveRoleManager`, `IntegratedRoleToolbar`, `RoleCreationDialog`, `ComprehensiveRoleTester`, `RoleAwareFolderRenderer`). Needs consolidation to 2–3 focused components.
-- **`home.tsx` is 1000+ lines** — orchestrator has become a god component. Split state out.
-- **Drag-drop reordering** is wired visually but not persisted to DB.
-- **Export to Excel** (ExcelJS dependency) was implemented in the deleted `routes-old.ts`; the active `routes.ts` has no export endpoint.
+- **Single source of truth for layout:** `shared/layout.ts`. Both `TreeView` and any future "auto-layout" action go through `computeLayout()`. Built on `d3.tree()` + `d3.linkRadial`/`d3.linkVertical`.
+- **Single store:** `useAppStore` in `client/src/store/app-store.ts`. Components read fields, never duplicate state. The store decides what is persisted vs. ephemeral via `partialize` (the project itself is **not** persisted — close the tab, ZIP is gone — but roles/theme/layout are).
+- **No global event bus.** The previous codebase used `window.dispatchEvent('rolePermissionUpdate')` etc. Don't reintroduce that — pass props or read the store.
+- **Permissions are stored on the role**, not in a separate table: `Role.permissions: Record<folderId, Permission>`. This shape works for export and round-trips through `localStorage` cleanly.
+- **Folder IDs are UUIDs** generated client-side (`crypto.randomUUID`). Don't rely on numeric/serial IDs.
+- **Theme is binary** (`light` | `dark`). The old codebase had five theme variants — that's removed. Add more by extending `app-store.ts` and `index.css`.
 
 ## Conventions
 
-- `@/*` → `client/src/*`, `@shared/*` → `shared/*` (see [vite.config.ts](vite.config.ts) + [tsconfig.json](tsconfig.json))
-- Shared types between client & server live in `shared/` — import via `@shared/schema`
-- API base path is `/api/*`; non-API requests fall through to Vite / static `dist/public`
-- shadcn/ui components live in `client/src/components/ui/` — treat as vendored; edit freely
+- Path aliases: `@/*` → `client/src/*`, `@shared/*` → `shared/*` (mirrored in `vite.config.ts` + `tsconfig.json`).
+- Shared types between layout module and UI live in `shared/types.ts`.
+- shadcn primitives in `client/src/components/ui/` are vendored — edit freely.
+- D3 is used as a layout engine and path generator only. Rendering is React/JSX. Don't use `d3-selection` to mutate the DOM.
+
+## Known gaps / next steps
+
+- **No drag-to-reposition.** The old version had this; it wasn't persisted and was buggy. Drop or rebuild against the layout output (would need to override D3-computed positions per-node).
+- **No project switching.** Single in-memory project. Add a project list backed by `localStorage` if needed.
+- **No SVG/PNG export.** Easy to add — serialize the SVG and either download or rasterize via canvas.
+- **Search / filter / collapse subtrees.** Not implemented in the new version. Hooks would go in `TreeView` (filtered nodes set) and `app-store` (collapsed IDs).
+- **Worker-based ZIP parsing.** Not needed for normal sizes. If users hit big archives, move `zipToFolderTree` into a Web Worker.
