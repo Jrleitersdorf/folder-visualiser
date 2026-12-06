@@ -6,7 +6,7 @@ async function makeZip(name: string, entries: Record<string, string | null>): Pr
   const zip = new JSZip();
   for (const [path, content] of Object.entries(entries)) {
     if (content === null) zip.folder(path);
-    else zip.file(path, content);
+    else zip.file(path, content, { createFolders: false });
   }
   const bytes = await zip.generateAsync({ type: "uint8array" });
   return new File([bytes], name);
@@ -49,8 +49,8 @@ describe("zipToFolderTree", () => {
   it("skips macOS and Windows junk", async () => {
     const file = await makeZip("junk.zip", {
       "__MACOSX/src/._index.ts": "",
-      "src/.DS_Store": "",
-      "Thumbs.db": "",
+      "empty/.DS_Store": "",
+      "photos/Thumbs.db": "",
       "src/index.ts": "",
     });
 
