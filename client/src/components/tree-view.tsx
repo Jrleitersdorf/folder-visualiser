@@ -4,6 +4,11 @@ import type { LayoutType, FolderNode, Permission } from "@shared/types";
 import { computeLayout, type LayoutResult, type PositionedNode } from "@shared/layout";
 import { dotColor, type ColorScheme } from "@/lib/palette";
 
+type RadialPoint = { angle: number; radius: number };
+type RadialLink = { source: RadialPoint; target: RadialPoint };
+type VerticalPoint = { x: number; y: number };
+type VerticalLink = { source: VerticalPoint; target: VerticalPoint };
+
 interface Props {
   folders: FolderNode[];
   rootId: string | null;
@@ -101,7 +106,7 @@ export function TreeView({
     if (layoutType === "radial") {
       return (s: PositionedNode, t: PositionedNode) => {
         const radial = d3
-          .linkRadial<unknown, { angle: number; radius: number }>()
+          .linkRadial<RadialLink, RadialPoint>()
           .angle((d) => d.angle)
           .radius((d) => d.radius);
         const sR = Math.hypot(s.x, s.y);
@@ -110,16 +115,16 @@ export function TreeView({
           radial({
             source: { angle: s.angle ?? 0, radius: sR },
             target: { angle: t.angle ?? 0, radius: tR },
-          } as any) ?? ""
+          }) ?? ""
         );
       };
     }
     return (s: PositionedNode, t: PositionedNode) => {
       const link = d3
-        .linkVertical<unknown, { x: number; y: number }>()
+        .linkVertical<VerticalLink, VerticalPoint>()
         .x((d) => d.x)
         .y((d) => d.y);
-      return link({ source: { x: s.x, y: s.y }, target: { x: t.x, y: t.y } } as any) ?? "";
+      return link({ source: { x: s.x, y: s.y }, target: { x: t.x, y: t.y } }) ?? "";
     };
   }, [layoutType]);
 

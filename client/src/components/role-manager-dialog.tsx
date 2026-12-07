@@ -6,7 +6,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Plus, Trash2, Edit, Check, X, FileDown } from "lucide-react";
 import { useAppStore } from "@/store/app-store";
-import { permissionLabel } from "@/lib/palette";
 import type { Permission, Role } from "@shared/types";
 import { cn } from "@/lib/utils";
 
