@@ -94,7 +94,3 @@ export function getScheme(id: string): ColorScheme {
 export function dotColor(scheme: ColorScheme, depth: number): string {
   return scheme.depthColors[depth % scheme.depthColors.length];
 }
-
-export function permissionLabel(p: Permission): string {
-  return p === "read_write" ? "Read / Write" : p === "read_only" ? "Read Only" : "No Access";
-}
