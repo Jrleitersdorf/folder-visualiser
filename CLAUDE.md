@@ -39,7 +39,7 @@ client/src/
     role-manager-dialog.tsx      # CRUD + JSON export for roles
     role-toolbar.tsx             # bottom toolbar shown while editing role permissions
     loading-overlay.tsx          # full-screen progress overlay
-    ui/                          # shadcn primitives (vendored)
+    ui/                          # the 10 shadcn primitives the app uses (vendored)
 
   lib/
     palette.ts                   # ColorScheme presets + permission color mapping
@@ -48,7 +48,6 @@ client/src/
 
   hooks/
     use-toast.ts                 # shadcn toast
-    use-mobile.tsx               # shadcn hook
 
   store/app-store.ts             # zustand store + localStorage persist
 
