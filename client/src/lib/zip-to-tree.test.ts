@@ -2,7 +2,10 @@ import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import { zipToFolderTree } from "./zip-to-tree";
 
-async function makeZip(name: string, entries: Record<string, string | null>): Promise<File> {
+async function makeZip(
+  name: string,
+  entries: Record<string, string | null>,
+): Promise<File> {
   const zip = new JSZip();
   for (const [path, content] of Object.entries(entries)) {
     if (content === null) zip.folder(path);
@@ -24,8 +27,18 @@ describe("zipToFolderTree", () => {
     const { folders, rootId, stats } = await zipToFolderTree(file);
 
     const root = folders.find((f) => f.id === rootId)!;
-    expect(root).toMatchObject({ name: "project", path: "", parentId: null, depth: 0 });
-    expect(folders.map((f) => f.path).sort()).toEqual(["", "docs", "src", "src/lib"]);
+    expect(root).toMatchObject({
+      name: "project",
+      path: "",
+      parentId: null,
+      depth: 0,
+    });
+    expect(folders.map((f) => f.path).sort()).toEqual([
+      "",
+      "docs",
+      "src",
+      "src/lib",
+    ]);
     expect(stats).toEqual({ totalFolders: 3, maxDepth: 2 });
 
     const byPath = new Map(folders.map((f) => [f.path, f]));

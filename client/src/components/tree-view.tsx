@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
 import type { LayoutType, FolderNode, Permission } from "@shared/types";
-import { computeLayout, type LayoutResult, type PositionedNode } from "@shared/layout";
+import {
+  computeLayout,
+  type LayoutResult,
+  type PositionedNode,
+} from "@shared/layout";
 import { dotColor, type ColorScheme } from "@/lib/palette";
 
 type RadialPoint = { angle: number; radius: number };
@@ -65,7 +69,11 @@ export function TreeView({
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     const padding = 80;
-    const k = Math.min((size.w - padding * 2) / w, (size.h - padding * 2) / h, 1);
+    const k = Math.min(
+      (size.w - padding * 2) / w,
+      (size.h - padding * 2) / h,
+      1,
+    );
     return {
       x: size.w / 2 - cx * k,
       y: size.h / 2 - cy * k,
@@ -89,7 +97,9 @@ export function TreeView({
     svg.call(zoom);
     svg.call(
       zoom.transform,
-      d3.zoomIdentity.translate(initialTransform.x, initialTransform.y).scale(initialTransform.k),
+      d3.zoomIdentity
+        .translate(initialTransform.x, initialTransform.y)
+        .scale(initialTransform.k),
     );
 
     return () => {
@@ -124,7 +134,9 @@ export function TreeView({
         .linkVertical<VerticalLink, VerticalPoint>()
         .x((d) => d.x)
         .y((d) => d.y);
-      return link({ source: { x: s.x, y: s.y }, target: { x: t.x, y: t.y } }) ?? "";
+      return (
+        link({ source: { x: s.x, y: s.y }, target: { x: t.x, y: t.y } }) ?? ""
+      );
     };
   }, [layoutType]);
 
@@ -132,7 +144,9 @@ export function TreeView({
     e.preventDefault();
     setDragOver(false);
     if (!onZipDrop) return;
-    const file = Array.from(e.dataTransfer.files).find((f) => f.name.toLowerCase().endsWith(".zip"));
+    const file = Array.from(e.dataTransfer.files).find((f) =>
+      f.name.toLowerCase().endsWith(".zip"),
+    );
     if (file) onZipDrop(file);
   };
 
@@ -155,7 +169,12 @@ export function TreeView({
       >
         <g ref={gRef}>
           {/* Edges */}
-          <g fill="none" stroke={lineColor} strokeOpacity={0.6} strokeWidth={1.2}>
+          <g
+            fill="none"
+            stroke={lineColor}
+            strokeOpacity={0.6}
+            strokeWidth={1.2}
+          >
             {layout.edges.map((edge, i) => (
               <path key={i} d={linkPath(edge.source, edge.target)} />
             ))}

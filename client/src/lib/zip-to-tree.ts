@@ -40,12 +40,18 @@ export async function zipToFolderTree(
     if (entry.dir) {
       paths.add(clean);
     } else {
-      const parent = clean.includes("/") ? clean.slice(0, clean.lastIndexOf("/")) : "";
+      const parent = clean.includes("/")
+        ? clean.slice(0, clean.lastIndexOf("/"))
+        : "";
       if (parent) paths.add(parent);
     }
   });
 
-  onProgress?.({ stage: "building", message: "Building hierarchy…", percent: 70 });
+  onProgress?.({
+    stage: "building",
+    message: "Building hierarchy…",
+    percent: 70,
+  });
 
   const rootName = file.name.replace(/\.zip$/i, "") || "root";
   const folders: FolderNode[] = [];
@@ -53,7 +59,13 @@ export async function zipToFolderTree(
   const newId = () => crypto.randomUUID();
 
   const rootId = newId();
-  folders.push({ id: rootId, name: rootName, path: "", parentId: null, depth: 0 });
+  folders.push({
+    id: rootId,
+    name: rootName,
+    path: "",
+    parentId: null,
+    depth: 0,
+  });
   idByPath.set("", rootId);
 
   const ensurePath = (path: string): string => {
@@ -68,7 +80,9 @@ export async function zipToFolderTree(
     return id;
   };
 
-  const sorted = Array.from(paths).sort((a, b) => a.split("/").length - b.split("/").length);
+  const sorted = Array.from(paths).sort(
+    (a, b) => a.split("/").length - b.split("/").length,
+  );
   for (const p of sorted) ensurePath(p);
 
   onProgress?.({ stage: "building", message: "Done", percent: 100 });

@@ -19,9 +19,16 @@ interface AppState {
   setTheme: (t: "light" | "dark") => void;
 
   createRole: (name: string, description: string) => Role;
-  updateRole: (id: string, patch: Partial<Pick<Role, "name" | "description">>) => void;
+  updateRole: (
+    id: string,
+    patch: Partial<Pick<Role, "name" | "description">>,
+  ) => void;
   deleteRole: (id: string) => void;
-  setPermission: (roleId: string, folderId: string, permission: Permission | null) => void;
+  setPermission: (
+    roleId: string,
+    folderId: string,
+    permission: Permission | null,
+  ) => void;
   setActiveRole: (id: string | null) => void;
 }
 
@@ -55,7 +62,9 @@ export const useAppStore = create<AppState>()(
         return role;
       },
       updateRole: (id, patch) =>
-        set((s) => ({ roles: s.roles.map((r) => (r.id === id ? { ...r, ...patch } : r)) })),
+        set((s) => ({
+          roles: s.roles.map((r) => (r.id === id ? { ...r, ...patch } : r)),
+        })),
       deleteRole: (id) =>
         set((s) => ({
           roles: s.roles.filter((r) => r.id !== id),

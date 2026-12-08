@@ -6,7 +6,11 @@ interface Props {
   percent?: number;
 }
 
-export function LoadingOverlay({ visible, message = "Working…", percent }: Props) {
+export function LoadingOverlay({
+  visible,
+  message = "Working…",
+  percent,
+}: Props) {
   if (!visible) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 backdrop-blur-sm">

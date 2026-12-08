@@ -24,12 +24,12 @@ npm run dev
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Vite dev server on port 5173 |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run check` | TypeScript type check |
+| Command           | What it does                  |
+| ----------------- | ----------------------------- |
+| `npm run dev`     | Vite dev server on port 5173  |
+| `npm run build`   | Production build into `dist/` |
+| `npm run preview` | Preview the production build  |
+| `npm run check`   | TypeScript type check         |
 
 ## Project structure
 

@@ -19,7 +19,13 @@ describe.each(["radial", "vertical"] as const)("computeLayout (%s)", (type) => {
   it("positions every folder once and links each child to its parent", () => {
     const { nodes, edges } = computeLayout(folders, "root", type);
 
-    expect(nodes.map((n) => n.id).sort()).toEqual(["a", "a1", "a2", "b", "root"]);
+    expect(nodes.map((n) => n.id).sort()).toEqual([
+      "a",
+      "a1",
+      "a2",
+      "b",
+      "root",
+    ]);
     expect(edges.map((e) => `${e.source.id}->${e.target.id}`).sort()).toEqual([
       "a->a1",
       "a->a2",
@@ -44,7 +50,11 @@ describe.each(["radial", "vertical"] as const)("computeLayout (%s)", (type) => {
   });
 
   it("returns an empty layout without a valid root", () => {
-    const empty = { nodes: [], edges: [], bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 } };
+    const empty = {
+      nodes: [],
+      edges: [],
+      bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 },
+    };
     expect(computeLayout(folders, null, type)).toEqual(empty);
     expect(computeLayout(folders, "missing", type)).toEqual(empty);
   });
