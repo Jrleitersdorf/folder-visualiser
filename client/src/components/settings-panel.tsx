@@ -1,4 +1,10 @@
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -14,7 +20,12 @@ interface Props {
   onClearAll: () => void;
 }
 
-export function SettingsPanel({ open, onOpenChange, onAutoLayout, onClearAll }: Props) {
+export function SettingsPanel({
+  open,
+  onOpenChange,
+  onAutoLayout,
+  onClearAll,
+}: Props) {
   const layoutType = useAppStore((s) => s.layoutType);
   const setLayoutType = useAppStore((s) => s.setLayoutType);
   const colorSchemeId = useAppStore((s) => s.colorSchemeId);
@@ -94,12 +105,18 @@ export function SettingsPanel({ open, onOpenChange, onAutoLayout, onClearAll }: 
                     onClick={() => setColorSchemeId(s.id)}
                     className={cn(
                       "relative rounded-md border p-3 text-left transition-colors",
-                      selected ? "border-primary ring-2 ring-primary/30" : "border-border hover:bg-muted/50",
+                      selected
+                        ? "border-primary ring-2 ring-primary/30"
+                        : "border-border hover:bg-muted/50",
                     )}
                   >
-                    {selected && <Check className="absolute right-2 top-2 h-4 w-4 text-primary" />}
+                    {selected && (
+                      <Check className="absolute right-2 top-2 h-4 w-4 text-primary" />
+                    )}
                     <div className="text-sm font-medium">{s.name}</div>
-                    <div className="text-xs text-muted-foreground">{s.description}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {s.description}
+                    </div>
                     <div className="mt-2 flex gap-1">
                       {s.depthColors.map((c, i) => (
                         <div

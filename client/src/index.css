@@ -23,7 +23,7 @@
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
-  
+
   /* Canvas and navigation backgrounds */
   --canvas-background: hsl(0, 0%, 98%);
   --nav-background: hsl(0, 0%, 100%);
@@ -51,7 +51,7 @@
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(240, 4.9%, 83.9%);
   --radius: 0.5rem;
-  
+
   /* Canvas and navigation backgrounds for dark mode */
   --canvas-background: hsl(240, 10%, 6%);
   --nav-background: hsl(240, 10%, 3.9%);
@@ -79,7 +79,7 @@
   --destructive-foreground: hsl(210, 20%, 92%);
   --ring: hsl(210, 100%, 65%);
   --radius: 0.5rem;
-  
+
   /* Canvas and navigation backgrounds for midnight */
   --canvas-background: hsl(215, 28%, 5%);
   --nav-background: hsl(215, 28%, 8%);
@@ -107,7 +107,7 @@
   --destructive-foreground: hsl(220, 15%, 90%);
   --ring: hsl(220, 90%, 65%);
   --radius: 0.5rem;
-  
+
   /* Canvas and navigation backgrounds for dark-blue */
   --canvas-background: hsl(220, 40%, 4%);
   --nav-background: hsl(220, 40%, 6%);
@@ -135,7 +135,7 @@
   --destructive-foreground: hsl(0, 0%, 98%);
   --ring: hsl(60, 100%, 70%);
   --radius: 0.5rem;
-  
+
   /* Canvas and navigation backgrounds for high-contrast */
   --canvas-background: hsl(0, 0%, 2%);
   --nav-background: hsl(0, 0%, 4%);
@@ -207,7 +207,9 @@
 
 /* Drag and drop styles */
 .node {
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
   cursor: grab;
 }
 
@@ -242,20 +244,28 @@
 }
 
 @keyframes pulse-green {
-  0%, 100% { 
+  0%,
+  100% {
     filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.6));
     stroke-width: 4px;
   }
-  50% { 
+  50% {
     filter: drop-shadow(0 0 20px rgba(16, 185, 129, 1));
     stroke-width: 6px;
   }
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0) scale(0.95); }
-  25% { transform: translateX(-2px) scale(0.95); }
-  75% { transform: translateX(2px) scale(0.95); }
+  0%,
+  100% {
+    transform: translateX(0) scale(0.95);
+  }
+  25% {
+    transform: translateX(-2px) scale(0.95);
+  }
+  75% {
+    transform: translateX(2px) scale(0.95);
+  }
 }
 
 /* Visual feedback for folder containers */
@@ -279,7 +289,8 @@
 
 /* Loading animations */
 @keyframes pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {

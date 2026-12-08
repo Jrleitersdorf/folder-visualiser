@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +22,11 @@ interface Props {
   onEditPermissions: (roleId: string) => void;
 }
 
-export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Props) {
+export function RoleManagerDialog({
+  open,
+  onOpenChange,
+  onEditPermissions,
+}: Props) {
   const roles = useAppStore((s) => s.roles);
   const folders = useAppStore((s) => s.folders);
   const createRole = useAppStore((s) => s.createRole);
@@ -37,7 +48,10 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
   const handleSave = () => {
     if (!name.trim()) return;
     if (editingId) {
-      updateRole(editingId, { name: name.trim(), description: description.trim() });
+      updateRole(editingId, {
+        name: name.trim(),
+        description: description.trim(),
+      });
     } else {
       createRole(name.trim(), description.trim());
     }
@@ -52,7 +66,11 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
   };
 
   const summarize = (r: Role) => {
-    const counts: Record<Permission, number> = { read_write: 0, read_only: 0, no_access: 0 };
+    const counts: Record<Permission, number> = {
+      read_write: 0,
+      read_only: 0,
+      no_access: 0,
+    };
     for (const p of Object.values(r.permissions)) counts[p]++;
     const total = folders.length;
     return { counts, total };
@@ -70,13 +88,20 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
   };
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) reset(); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        onOpenChange(v);
+        if (!v) reset();
+      }}
+    >
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Role Manager</DialogTitle>
           <DialogDescription>
-            Define roles and assign per-folder access. Click "Edit Permissions" to assign read/write,
-            read-only, or no-access by clicking folders in the diagram.
+            Define roles and assign per-folder access. Click "Edit Permissions"
+            to assign read/write, read-only, or no-access by clicking folders in
+            the diagram.
           </DialogDescription>
         </DialogHeader>
 
@@ -106,7 +131,8 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
                 <X className="mr-1 h-4 w-4" /> Cancel
               </Button>
               <Button size="sm" onClick={handleSave}>
-                <Check className="mr-1 h-4 w-4" /> {editingId ? "Save" : "Create"}
+                <Check className="mr-1 h-4 w-4" />{" "}
+                {editingId ? "Save" : "Create"}
               </Button>
             </div>
           </div>
@@ -115,7 +141,12 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
             <Button onClick={() => setCreating(true)} size="sm">
               <Plus className="mr-1 h-4 w-4" /> New role
             </Button>
-            <Button variant="outline" size="sm" onClick={exportRoles} disabled={roles.length === 0}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={exportRoles}
+              disabled={roles.length === 0}
+            >
               <FileDown className="mr-1 h-4 w-4" /> Export JSON
             </Button>
           </div>
@@ -130,18 +161,34 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
           {roles.map((r) => {
             const { counts, total } = summarize(r);
             return (
-              <div key={r.id} className={cn("rounded-md border p-3", editingId === r.id && "ring-2 ring-primary")}>
+              <div
+                key={r.id}
+                className={cn(
+                  "rounded-md border p-3",
+                  editingId === r.id && "ring-2 ring-primary",
+                )}
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     <div className="font-medium">{r.name}</div>
                     {r.description && (
-                      <div className="text-sm text-muted-foreground">{r.description}</div>
+                      <div className="text-sm text-muted-foreground">
+                        {r.description}
+                      </div>
                     )}
                     <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                      <Badge color="emerald">{counts.read_write} read/write</Badge>
+                      <Badge color="emerald">
+                        {counts.read_write} read/write
+                      </Badge>
                       <Badge color="amber">{counts.read_only} read-only</Badge>
                       <Badge color="rose">{counts.no_access} no access</Badge>
-                      <Badge color="slate">{total - counts.read_write - counts.read_only - counts.no_access} unassigned</Badge>
+                      <Badge color="slate">
+                        {total -
+                          counts.read_write -
+                          counts.read_only -
+                          counts.no_access}{" "}
+                        unassigned
+                      </Badge>
                     </div>
                   </div>
                   <div className="flex shrink-0 gap-1">
@@ -156,10 +203,18 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
                     >
                       Edit Permissions
                     </Button>
-                    <Button size="icon" variant="ghost" onClick={() => startEdit(r)}>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => startEdit(r)}
+                    >
                       <Edit className="h-4 w-4" />
                     </Button>
-                    <Button size="icon" variant="ghost" onClick={() => deleteRole(r.id)}>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => deleteRole(r.id)}
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </div>
@@ -170,19 +225,31 @@ export function RoleManagerDialog({ open, onOpenChange, onEditPermissions }: Pro
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Close</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Close
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 }
 
-function Badge({ color, children }: { color: "emerald" | "amber" | "rose" | "slate"; children: React.ReactNode }) {
+function Badge({
+  color,
+  children,
+}: {
+  color: "emerald" | "amber" | "rose" | "slate";
+  children: React.ReactNode;
+}) {
   const styles: Record<string, string> = {
-    emerald: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200",
-    amber: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
+    emerald:
+      "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200",
+    amber:
+      "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
     rose: "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200",
     slate: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200",
   };
-  return <span className={cn("rounded px-2 py-0.5", styles[color])}>{children}</span>;
+  return (
+    <span className={cn("rounded px-2 py-0.5", styles[color])}>{children}</span>
+  );
 }

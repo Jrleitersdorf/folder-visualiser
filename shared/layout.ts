@@ -27,7 +27,10 @@ interface HierNode {
   children: HierNode[];
 }
 
-function buildHierarchy(folders: FolderNode[], rootId: string | null): HierNode | null {
+function buildHierarchy(
+  folders: FolderNode[],
+  rootId: string | null,
+): HierNode | null {
   if (!rootId) return null;
   const byId = new Map(folders.map((f) => [f.id, f]));
   const root = byId.get(rootId);
@@ -50,7 +53,10 @@ function buildHierarchy(folders: FolderNode[], rootId: string | null): HierNode 
 
 function computeBounds(nodes: PositionedNode[]) {
   if (nodes.length === 0) return { minX: 0, maxX: 0, minY: 0, maxY: 0 };
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  let minX = Infinity,
+    maxX = -Infinity,
+    minY = Infinity,
+    maxY = -Infinity;
   for (const n of nodes) {
     if (n.x < minX) minX = n.x;
     if (n.x > maxX) maxX = n.x;
@@ -62,7 +68,8 @@ function computeBounds(nodes: PositionedNode[]) {
 
 function computeRadius(folders: FolderNode[]): number {
   const perLevel = new Map<number, number>();
-  for (const f of folders) perLevel.set(f.depth, (perLevel.get(f.depth) ?? 0) + 1);
+  for (const f of folders)
+    perLevel.set(f.depth, (perLevel.get(f.depth) ?? 0) + 1);
   const maxAtLevel = Math.max(...Array.from(perLevel.values()), 1);
   const maxDepth = Math.max(...folders.map((f) => f.depth), 1);
   const minArc = 28;
@@ -70,9 +77,17 @@ function computeRadius(folders: FolderNode[]): number {
   return Math.max(260, circumferenceNeeded / (2 * Math.PI), maxDepth * 110);
 }
 
-export function layoutRadial(folders: FolderNode[], rootId: string | null): LayoutResult {
+export function layoutRadial(
+  folders: FolderNode[],
+  rootId: string | null,
+): LayoutResult {
   const hierRoot = buildHierarchy(folders, rootId);
-  if (!hierRoot) return { nodes: [], edges: [], bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 } };
+  if (!hierRoot)
+    return {
+      nodes: [],
+      edges: [],
+      bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 },
+    };
   const radius = computeRadius(folders);
   const root = d3
     .hierarchy<HierNode>(hierRoot, (d) => d.children)
@@ -80,7 +95,9 @@ export function layoutRadial(folders: FolderNode[], rootId: string | null): Layo
   const tree = d3
     .tree<HierNode>()
     .size([2 * Math.PI, radius])
-    .separation((a, b) => (a.parent === b.parent ? 1 : 2) / Math.max(a.depth, 1));
+    .separation(
+      (a, b) => (a.parent === b.parent ? 1 : 2) / Math.max(a.depth, 1),
+    );
   tree(root);
 
   const nodeById = new Map<string, PositionedNode>();
@@ -110,9 +127,17 @@ export function layoutRadial(folders: FolderNode[], rootId: string | null): Layo
   return { nodes, edges, bounds: computeBounds(nodes) };
 }
 
-export function layoutVertical(folders: FolderNode[], rootId: string | null): LayoutResult {
+export function layoutVertical(
+  folders: FolderNode[],
+  rootId: string | null,
+): LayoutResult {
   const hierRoot = buildHierarchy(folders, rootId);
-  if (!hierRoot) return { nodes: [], edges: [], bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 } };
+  if (!hierRoot)
+    return {
+      nodes: [],
+      edges: [],
+      bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 },
+    };
 
   const root = d3
     .hierarchy<HierNode>(hierRoot, (d) => d.children)
@@ -121,7 +146,10 @@ export function layoutVertical(folders: FolderNode[], rootId: string | null): La
   const width = Math.max(800, leafCount * 36);
   const depth = root.height;
   const height = Math.max(400, depth * 120);
-  const tree = d3.tree<HierNode>().size([width, height]).separation((a, b) => (a.parent === b.parent ? 1 : 1.4));
+  const tree = d3
+    .tree<HierNode>()
+    .size([width, height])
+    .separation((a, b) => (a.parent === b.parent ? 1 : 1.4));
   tree(root);
 
   const nodeById = new Map<string, PositionedNode>();
@@ -153,5 +181,7 @@ export function computeLayout(
   rootId: string | null,
   type: LayoutType,
 ): LayoutResult {
-  return type === "radial" ? layoutRadial(folders, rootId) : layoutVertical(folders, rootId);
+  return type === "radial"
+    ? layoutRadial(folders, rootId)
+    : layoutVertical(folders, rootId);
 }

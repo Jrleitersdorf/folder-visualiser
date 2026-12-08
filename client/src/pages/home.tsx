@@ -26,7 +26,9 @@ export default function Home() {
   const setActiveRole = useAppStore((s) => s.setActiveRole);
   const setPermission = useAppStore((s) => s.setPermission);
 
-  const [busy, setBusy] = useState<{ message: string; percent: number } | null>(null);
+  const [busy, setBusy] = useState<{ message: string; percent: number } | null>(
+    null,
+  );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [rolesOpen, setRolesOpen] = useState(false);
   const [brush, setBrush] = useState<Permission>("read_write");
@@ -49,7 +51,11 @@ export default function Home() {
         });
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Unknown error";
-        toast({ title: "Failed to process ZIP", description: msg, variant: "destructive" });
+        toast({
+          title: "Failed to process ZIP",
+          description: msg,
+          variant: "destructive",
+        });
       } finally {
         setBusy(null);
       }
@@ -77,7 +83,10 @@ export default function Home() {
   // We toggle layoutType to itself to bust memoization is unnecessary — TreeView already re-runs
   // when folders change. This handler exists for parity with the old "Auto Layout" button.
   const handleAutoLayout = () => {
-    toast({ title: "Layout re-applied", description: "Tree positions recomputed." });
+    toast({
+      title: "Layout re-applied",
+      description: "Tree positions recomputed.",
+    });
   };
 
   // Esc exits role-edit mode.
@@ -160,7 +169,11 @@ export default function Home() {
         onOpenChange={setRolesOpen}
         onEditPermissions={(id) => setActiveRole(id)}
       />
-      <LoadingOverlay visible={!!busy} message={busy?.message} percent={busy?.percent} />
+      <LoadingOverlay
+        visible={!!busy}
+        message={busy?.message}
+        percent={busy?.percent}
+      />
     </div>
   );
 }
