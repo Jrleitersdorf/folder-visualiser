@@ -33,4 +33,4 @@ npm run dev
 
 ## Project structure
 
-See [CLAUDE.md](CLAUDE.md) for architecture, conventions, and known gaps.
+See [AGENTS.md](AGENTS.md) for architecture and conventions, and [docs/roadmap.md](docs/roadmap.md) for what is next.
