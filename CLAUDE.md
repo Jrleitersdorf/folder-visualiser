@@ -18,7 +18,7 @@ npm install
 npm run dev      # vite dev server on :5173
 npm run build    # vite build -> dist/
 npm run preview  # preview the production build
-npm run check    # tsc --noEmit
+npm run check    # format check, lint, tsc --noEmit, tests; run before saying you are done
 ```
 
 There is **no server**, **no database**, and **no environment variables**. Roles, theme, layout type, and color scheme persist in `localStorage` under the key `folder-visualiser`.
