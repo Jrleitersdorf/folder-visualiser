@@ -71,7 +71,11 @@ export function RoleManagerDialog({
       read_only: 0,
       no_access: 0,
     };
-    for (const p of Object.values(r.permissions)) counts[p]++;
+    // Only count folders in the current tree; a role keeps entries from earlier uploads.
+    for (const f of folders) {
+      const p = r.permissions[f.id];
+      if (p) counts[p]++;
+    }
     const total = folders.length;
     return { counts, total };
   };
