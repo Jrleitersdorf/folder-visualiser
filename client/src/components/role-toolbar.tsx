@@ -52,7 +52,11 @@ export function RoleToolbar({
     Permission,
     number
   >;
-  for (const p of Object.values(role.permissions)) counts[p]++;
+  // Only count folders in the current tree; a role keeps entries from earlier uploads.
+  for (const f of folders) {
+    const p = role.permissions[f.id];
+    if (p) counts[p]++;
+  }
   const unassigned =
     folders.length - (counts.read_write + counts.read_only + counts.no_access);
 
