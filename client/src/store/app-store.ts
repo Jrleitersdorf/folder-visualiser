@@ -44,7 +44,8 @@ export const useAppStore = create<AppState>()(
       activeRoleId: null,
 
       setProject: (folders, rootId) => set({ folders, rootId }),
-      clearProject: () => set({ folders: [], rootId: null }),
+      clearProject: () =>
+        set({ folders: [], rootId: null, activeRoleId: null }),
 
       setLayoutType: (layoutType) => set({ layoutType }),
       setColorSchemeId: (colorSchemeId) => set({ colorSchemeId }),
