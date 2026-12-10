@@ -72,6 +72,24 @@ describe("zipToFolderTree", () => {
     expect(folders.map((f) => f.path).sort()).toEqual(["", "src"]);
   });
 
+  it("normalises backslashes and leading ./ or / in entry paths", async () => {
+    const file = await makeZip("odd.zip", {
+      "docs\\guide\\intro.md": "",
+      "./src/index.ts": "",
+      "/lib/util.ts": "",
+    });
+
+    const { folders } = await zipToFolderTree(file);
+
+    expect(folders.map((f) => [f.path, f.depth]).sort()).toEqual([
+      ["", 0],
+      ["docs", 1],
+      ["docs/guide", 2],
+      ["lib", 1],
+      ["src", 1],
+    ]);
+  });
+
   it("reports progress up to 100 percent", async () => {
     const file = await makeZip("p.zip", { "x/y.txt": "" });
     const percents: number[] = [];

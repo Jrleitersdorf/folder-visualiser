@@ -34,9 +34,13 @@ export async function zipToFolderTree(
 
   const paths = new Set<string>();
   zip.forEach((relPath, entry) => {
-    if (SKIP.test(relPath)) return;
-    const clean = relPath.replace(/\/+$/, "");
-    if (!clean) return;
+    // Some zip tools write backslashes or a leading "./" or "/".
+    const clean = relPath
+      .replace(/\\/g, "/")
+      .split("/")
+      .filter((part) => part && part !== ".")
+      .join("/");
+    if (!clean || SKIP.test(clean)) return;
     if (entry.dir) {
       paths.add(clean);
     } else {
