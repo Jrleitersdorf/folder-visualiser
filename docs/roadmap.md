@@ -23,6 +23,14 @@ Make the tree easier to work with on big archives: search, filter and collapse.
 ## Open questions
 
 - The "Auto layout" button does nothing but show a toast. Remove it, or make it reset any future manual positions?
+- Painted permissions are lost on reload, because they are keyed by folder IDs that change on every upload. Key them by folder path instead (this changes the export JSON), or keep it as a known limit?
+
+## Known issues
+
+Small, and left alone on purpose until someone touches that code:
+
+- The header's folder count leaves out the root folder, but the role summaries in the roles dialog count it.
+- Dropping a file that isn't a `.zip` does nothing, with no message.
 
 ## First steps to continue
 
