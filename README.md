@@ -26,7 +26,7 @@ Then open http://127.0.0.1:5173 and drop a `.zip` on the page, or use Upload ZIP
 - Add roles, then pick a role and a permission (read/write, read only, no access) and click folders to paint it on. Click a folder again to clear it.
 - Export the roles and the folder tree as one JSON file.
 
-Roles, theme, layout and color scheme are saved in `localStorage`. The loaded ZIP is not, so closing the tab drops it.
+Roles, theme, layout and color scheme are saved in `localStorage`. The loaded ZIP is not, so closing the tab drops it. Painted permissions don't come back either: each upload gives every folder a fresh ID, so after a reload a role's old permissions no longer match any folder. The roadmap has the open question.
 
 ## How it works
 

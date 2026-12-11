@@ -46,6 +46,7 @@ Path aliases: `@/*` is `client/src/*`, `@shared/*` is `shared/*`. They are set i
 - One store, `useAppStore`. Components read from it and never copy its state. `partialize` decides what persists: roles, theme and layout do; the loaded project does not, so closing the tab drops the ZIP.
 - No `window` events or global event bus. Pass props or read the store.
 - Permissions live on the role: `Role.permissions: Record<folderId, Permission>`. That shape is what export and `localStorage` round-trip.
+- `zipToFolderTree` makes new folder IDs on every upload, so a persisted role's permissions don't reattach after a reload. Keying by folder path would fix it but changes the export JSON; it waits on a decision (see the roadmap), so don't change the key unasked.
 - Folder and role IDs come from `crypto.randomUUID()`. Don't assume numeric IDs.
 - Theme is `light` or `dark`. Adding one means extending `app-store.ts` and the CSS variables in `index.css`.
 - D3 computes layout and paths; React renders the SVG. The only `d3.select` is in `tree-view.tsx` to attach d3-zoom. Don't use it to build or change DOM.
